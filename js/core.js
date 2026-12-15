@@ -11,19 +11,36 @@ const PAGES = [
   ['comprehensive.html', 'الاختبار الشامل'],
 ];
 
+const ICONS = {
+  table: '<path d="M3 5h18v14H3z"/><path d="M3 10h18M9 5v14"/>',
+  chain: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  quiz: '<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>',
+  sent: '<path d="M4 7h16M4 12h7M15 12h5M4 17h16"/><path d="M11 10v4h4v-4z"/>',
+  spell: '<path d="M4 18 8 6l4 12M5.5 14h5"/><path d="M15 10h4l-4 8h4"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
+  vol: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',
+  slow: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 12h4"/>',
+  phone: '<path d="M7 3h10v18H7z"/><path d="M11 18h2"/>',
+};
+const icon = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
 function renderHeader() {
   const cur = location.pathname.split('/').pop() || 'index.html';
   const head = document.createElement('header');
+  head.className = 'band';
   head.innerHTML = `
-    <div class="site-head">
-      <h1 class="name">عمر محمد وضاح</h1>
-      <p class="dua">لا تنسونا من صالح دعواتكم 🤲</p>
+    <div class="band-in">
+      <div class="brand">
+        <h1 class="name">عمر محمد وضاح</h1>
+        <p class="dua">لا تنسونا من صالح دعواتكم</p>
+      </div>
+      <div class="badge99"><b>99</b> كلمة إنجليزية<br>مع الترجمة والمرادف والجملة</div>
     </div>
     <nav class="nav">${PAGES.map(([h, t]) => `<a href="${h}" class="${h === cur ? 'active' : ''}">${t}</a>`).join('')}</nav>`;
   document.body.prepend(head);
   const foot = document.createElement('footer');
   foot.className = 'foot';
-  foot.innerHTML = 'عمر محمد وضاح — لا تنسونا من صالح دعواتكم';
+  foot.innerHTML = '<b>عمر محمد وضاح</b> — لا تنسونا من صالح دعواتكم';
   document.body.append(foot);
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -65,7 +82,7 @@ function speak(text, slow) {
 }
 function spkButtons(text) {
   const t = esc(text).replace(/&#39;/g, "\\'");
-  return `<span class="spk"><button type="button" title="نطق عادي" onclick="speak('${t}',false)">🔊</button><button type="button" title="نطق بطيء" onclick="speak('${t}',true)">🐢</button></span>`;
+  return `<span class="spk"><button type="button" title="نطق عادي" aria-label="نطق عادي" onclick="speak('${t}',false)">${icon('vol')}</button><button type="button" title="نطق بطيء" aria-label="نطق بطيء" onclick="speak('${t}',true)"><b class="en" style="font-size:12px">0.5×</b></button></span>`;
 }
 
 /* ---------- العربي: تطبيع ومطابقة المعنى ---------- */
@@ -187,8 +204,8 @@ function kwForm(k) { k = k.toLowerCase(); return /ed$/.test(k) ? 'ed' : /ly$/.te
 
 /* ---------- عرض المعلومة كما في الملف ---------- */
 function infoHtml(e, level) {
-  let h = `<div class="info"><span class="tag">رقم ${e.id}</span> <b>A:</b> <span class="en">${esc(e.a)}</span> &nbsp;|&nbsp; <b>الترجمة:</b> ${esc(e.tr)}`;
-  if (level !== 'normal') h += ` &nbsp;|&nbsp; <b>B:</b> <span class="en">${esc(e.b)}</span><div class="en" style="margin-top:4px">${sentenceHtml(e)}</div>`;
+  let h = `<div class="info"><span class="tag">رقم ${e.id}</span><span class="f"><i>A</i><span class="fa en">${esc(e.a)}</span></span><span class="f"><i>الترجمة</i><b>${esc(e.tr)}</b></span>`;
+  if (level !== 'normal') h += `<span class="f"><i>B</i><span class="fb2 en">${esc(e.b)}</span></span><div class="sent en">${sentenceHtml(e)}</div>`;
   return h + '</div>';
 }
 
@@ -196,7 +213,7 @@ function infoHtml(e, level) {
 function rangePicker(container, key) {
   const saved = JSON.parse(localStorage.getItem('range_' + key) || '[1,99]');
   container.innerHTML = `
-    <div class="field"><span class="label">النطاق (من رقم إلى رقم)</span>
+    <div class="field"><span class="label"><span class="step">1</span>النطاق (من رقم إلى رقم)</span>
       <div class="row">من <input class="num" type="number" min="1" max="99" value="${saved[0]}" data-r="from"> إلى <input class="num" type="number" min="1" max="99" value="${saved[1]}" data-r="to"></div>
       <div class="chips" style="margin-top:10px">
         ${[[1, 99], [1, 50], [51, 99], [1, 25], [26, 50], [51, 75], [76, 99]].map(([a, b]) => `<button type="button" class="chip" data-a="${a}" data-b="${b}">${a} – ${b}</button>`).join('')}
@@ -255,25 +272,27 @@ function runQuiz(root, cfg) {
   function render() {
     const q = qs[i]; answered = false;
     root.innerHTML = `
-      <div class="card">
-        <div class="qtop"><span>${esc(cfg.title)}</span><span>السؤال ${i + 1} من ${qs.length}</span><span>✔ ${results.filter(r => r.ok).length} &nbsp; ✘ ${results.filter(r => !r.ok).length}</span></div>
+      <div class="card quiz">
+        <div class="qtop"><span>${esc(cfg.title)}</span><span class="sc"><span class="g">صح ${results.filter(r => r.ok).length}</span><span class="r">خطأ ${results.filter(r => !r.ok).length}</span></span></div>
         <div class="bar"><i style="width:${(i / qs.length) * 100}%"></i></div>
-        <div class="qlabel">${q.label}</div>
-        <div class="qprompt ${q.promptClass || ''}">${q.prompt}</div>
+        <div class="qcard">
+          <div class="qlabel">السؤال ${i + 1} من ${qs.length} · ${q.label}</div>
+          <div class="qprompt ${q.promptClass || ''}">${q.prompt}</div>
+        </div>
         <div id="ans"></div>
         <div id="fb"></div>
         <div class="actions">
-          <button class="btn hidden" id="next">${i + 1 < qs.length ? 'السؤال التالي ←' : 'عرض النتيجة'}</button>
+          <button class="btn hidden" id="next">${i + 1 < qs.length ? 'السؤال التالي' : 'عرض النتيجة'}</button>
           <button class="btn ghost" id="stop">إنهاء الاختبار</button>
         </div>
       </div>`;
     const ans = $('#ans', root);
     if (q.kind === 'mcq') {
-      ans.innerHTML = `<div class="opts">${q.options.map((o, k) => `<button class="opt ${o.en ? 'en' : ''}" data-k="${k}">${o.html || esc(o.v)}</button>`).join('')}</div>`;
+      ans.innerHTML = `<div class="opts">${q.options.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${k + 1}</span><span class="v ${o.en ? 'en' : ''}">${o.html || esc(o.v)}</span></button>`).join('')}</div>`;
       ans.querySelectorAll('.opt').forEach(b => b.onclick = () => submit(q.options[+b.dataset.k].v, b));
     } else {
       ans.innerHTML = `<input class="text-in ${q.en ? 'en' : ''}" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.en ? 'Type your answer' : 'اكتب الإجابة هنا'}" dir="${q.en ? 'ltr' : 'rtl'}">
-        <div class="actions"><button class="btn" id="chk">تحقق ✓</button></div>`;
+        <div class="actions"><button class="btn" id="chk">تحقق</button></div>`;
       const tin = $('#tin', ans);
       tin.focus();
       tin.onkeydown = ev => { if (ev.key === 'Enter' && !answered) { ev.preventDefault(); ev.stopPropagation(); doText(); } };
@@ -300,7 +319,7 @@ function runQuiz(root, cfg) {
     const fb = $('#fb', root);
     let note = '';
     if (q.fileNote) note = `<div>${q.fileNote(val, ok)}</div>`;
-    fb.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="t">${ok ? '✔ إجابة صحيحة' : '✘ إجابة خاطئة'}</div>
+    fb.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="t">${ok ? 'إجابة صحيحة' : 'إجابة خاطئة'}</div>
       ${ok ? '' : `<div>الإجابة الصحيحة: <span class="${q.en ? 'en' : ''}">${esc(q.correct)}</span></div>`}
       ${note}${infoHtml(q.entry, q.level)}</div>`;
     const nb = $('#next', root); nb.classList.remove('hidden'); nb.focus();
@@ -308,6 +327,8 @@ function runQuiz(root, cfg) {
   function next() { i++; if (i >= qs.length) finish(); else render(); }
 
   document.onkeydown = ev => {
+    const q = qs[i];
+    if (!answered && q && q.kind === 'mcq' && /^[1-4]$/.test(ev.key)) { const b = root.querySelector(`.opt[data-k="${+ev.key - 1}"]`); if (b) b.click(); return; }
     if (ev.key === 'Enter' && answered && document.activeElement && document.activeElement.id !== 'next') { ev.preventDefault(); next(); }
   };
 
@@ -327,29 +348,32 @@ function showResults(root, o) {
   const total = o.results.length, good = o.results.filter(r => r.ok).length;
   const pct = total ? Math.round(good / total * 100) : 0;
   const wrong = o.results.filter(r => !r.ok);
-  const msg = pct === 100 ? 'ممتاز! أداء كامل 🌟' : pct >= 85 ? 'رائع جداً 👏' : pct >= 65 ? 'جيد، راجع أخطاءك وستتحسن 💪' : 'تحتاج مراجعة أكثر، لا تستسلم 📚';
+  const msg = pct === 100 ? 'ممتاز! أداء كامل' : pct >= 85 ? 'رائع جداً، استمر' : pct >= 65 ? 'جيد، راجع أخطاءك وستتحسن' : 'تحتاج مراجعة أكثر، لا تستسلم';
+  const color = pct >= 85 ? 'var(--ok)' : pct >= 65 ? 'var(--pri)' : 'var(--acc)';
   const mistEntries = [...new Map(wrong.map(r => [r.q.entry.id, r.q.entry])).values()];
   root.innerHTML = `
     <div class="card score">
-      <div class="hint">${esc(o.title)}</div>
-      <p class="big">${pct}%</p>
-      <div class="msg">${msg}</div>
-      <div class="stats"><span class="stat">عدد الأسئلة: ${total}</span><span class="stat ok">صح: ${good}</span><span class="stat bad">خطأ: ${total - good}</span>${o.extraStats || ''}</div>
-      <div class="actions">
-        ${wrong.length ? '<button class="btn warn" id="rm">🎯 اختبرني في أخطائي فقط</button>' : ''}
-        <button class="btn" id="rt">🔄 نموذج جديد</button>
-        <button class="btn ghost" id="st">⚙️ تغيير الإعدادات</button>
+      <div class="ring" style="--p:${pct};--c:${color}"><div>${pct}%</div></div>
+      <div>
+        <div class="hint">${esc(o.title)}</div>
+        <h3>${msg}</h3>
+        <div class="stats"><span class="stat">عدد الأسئلة ${total}</span><span class="stat ok">صح ${good}</span><span class="stat bad">خطأ ${total - good}</span>${o.extraStats || ''}</div>
+        <div class="actions">
+          ${wrong.length ? '<button class="btn warn" id="rm">اختبرني في أخطائي فقط</button>' : ''}
+          <button class="btn" id="rt">نموذج جديد</button>
+          <button class="btn ghost" id="st">تغيير الإعدادات</button>
+        </div>
       </div>
     </div>
     <div class="card">
-      <h3 style="margin-top:0">مراجعة الأخطاء (${wrong.length})</h3>
-      ${wrong.length ? wrong.map((r, k) => `
+      <h3 style="margin:0;font-size:22px">مراجعة الأخطاء <span class="tag">${wrong.length}</span></h3>
+      ${wrong.length ? `<div class="mlist">${wrong.map((r, k) => `
         <div class="mist">
           <div class="q">${k + 1}. ${r.q.label}: <span class="${r.q.promptEn ? 'en' : ''}">${r.q.reviewPrompt || r.q.prompt}</span></div>
-          <div>إجابتك: <span class="ua ${r.q.en ? 'en' : ''}">${esc(r.user)}</span></div>
-          <div>الإجابة الصحيحة: <span class="ca ${r.q.en ? 'en' : ''}">${esc(r.q.correct)}</span></div>
+          <div class="ans"><span class="hint">إجابتك</span><span class="ua ${r.q.en ? 'en' : ''}">${esc(r.user)}</span>
+          <span class="hint">الصحيحة</span><span class="ca ${r.q.en ? 'en' : ''}">${esc(r.q.correct)}</span></div>
           ${infoHtml(r.q.entry, r.q.level)}
-        </div>`).join('') : '<p class="hint">لا توجد أخطاء، أحسنت! 🎉</p>'}
+        </div>`).join('')}</div>` : '<p class="hint">لا توجد أخطاء، أحسنت!</p>'}
     </div>`;
   const rm = $('#rm', root); if (rm) rm.onclick = () => o.retakeMistakes(mistEntries);
   $('#rt', root).onclick = o.retake;

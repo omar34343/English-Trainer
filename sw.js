@@ -1,5 +1,5 @@
 // يخزّن ملفات الموقع ليشتغل التطبيق بدون إنترنت
-const CACHE = 'words99-v1';
+const CACHE = 'words99-v2';
 const FILES = ['./', 'index.html', 'table.html', 'chain.html', 'quiz.html', 'sentences.html', 'spelling.html', 'comprehensive.html',
   'css/style.css', 'js/data.js', 'js/core.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });

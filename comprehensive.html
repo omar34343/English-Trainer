@@ -6,7 +6,7 @@
 <title>الاختبار الشامل | منصة عمر محمد وضاح لتدريب الكلمات الإنجليزية</title>
 <meta name="claude:search" content="Arabic-language vocabulary trainer for 99 English words with translations, synonyms and example sentences. Includes a full word table with normal and slow pronunciation, a last-letter word chain challenge, translation, sentence, spelling and comprehensive quizzes with mistake review. Dark navy flashcard-style study app.">
 <meta name="description" content="تدريب واختبار 99 كلمة إنجليزية مع الترجمة والمرادفات والجمل — عمر محمد وضاح">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#2340e0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -18,18 +18,23 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-77QRLRNJNX');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main class="wrap">
-  <h2 class="page-title">🏆 الاختبار الشامل</h2>
-  <p class="page-sub">كله اختيارات متعددة (4 خيارات) ويجمع أنواع الأسئلة حسب المستوى.</p>
-  <div id="setup" class="card">
-    <div id="range"></div>
-    <div class="field"><span class="label">المستوى</span><div id="level"></div></div>
-    <div id="err" class="err"></div>
-    <button class="btn block" id="go">ابدأ الاختبار 🚀</button>
+  <div class="page-head"><h2 class="page-title">الاختبار الشامل</h2><p class="page-sub">كله اختيارات متعددة، ويجمع أنواع الأسئلة كلها حسب المستوى.</p></div>
+  <div id="setup" class="split">
+    <div class="card">
+      <div id="range"></div>
+      <div class="field"><span class="label"><span class="step">2</span>المستوى</span><div id="level"></div></div>
+    </div>
+    <aside class="side">
+      <h3>وش يشمل؟</h3>
+      <ul><li>العادي: سبلنق العمود A + ترجمة A (عربي ⇄ إنجليزي)، بدون جمل.</li><li>المحترف: إكمال الجمل + سبلنق A و B + المرادفات بين A و B.</li><li>الأسئلة موزعة بالتساوي بين الأنواع.</li></ul>
+      <div id="err" class="err"></div>
+      <button class="btn block" id="go">ابدأ الاختبار</button>
+    </aside>
   </div>
   <div id="run"></div>
 </main>

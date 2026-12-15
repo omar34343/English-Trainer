@@ -6,7 +6,7 @@
 <title>تحدي آخر حرف | منصة عمر محمد وضاح لتدريب الكلمات الإنجليزية</title>
 <meta name="claude:search" content="Arabic-language vocabulary trainer for 99 English words with translations, synonyms and example sentences. Includes a full word table with normal and slow pronunciation, a last-letter word chain challenge, translation, sentence, spelling and comprehensive quizzes with mistake review. Dark navy flashcard-style study app.">
 <meta name="description" content="تدريب واختبار 99 كلمة إنجليزية مع الترجمة والمرادفات والجمل — عمر محمد وضاح">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#2340e0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -18,17 +18,23 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-77QRLRNJNX');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main class="wrap">
-  <h2 class="page-title">🔗 تحدي آخر حرف</h2>
-  <p class="page-sub">كتابة فقط: اكتب المرادف بالإنجليزي ← آخر حرف منه ← اكتب كلمة من النطاق تبدأ بهذا الحرف (من A أو B) ← اكتب مرادفها… وهكذا.</p>
-  <div id="setup" class="card">
-    <div id="range"></div>
-    <div id="err" class="err"></div>
-    <button class="btn block" id="go">ابدأ التحدي 🚀</button>
+  <div class="page-head"><h2 class="page-title">تحدي آخر حرف</h2><p class="page-sub">كتابة فقط: اكتب المرادف، ثم كلمة من النطاق تبدأ بآخر حرف منه، ثم مرادفها… وهكذا.</p></div>
+  <div id="setup" class="split">
+    <div class="card">
+      <div id="range"></div>
+
+    </div>
+    <aside class="side">
+      <h3>قواعد التحدي</h3>
+      <ul><li>يبدأ بكلمة عشوائية من النطاق، وكل تحدٍّ جديد يبدأ ببداية مختلفة.</li><li>الكلمة اللي تكتبها ممكن تكون من العمود A أو B.</li><li>ما تقدر تستخدم كلمة مرتين.</li><li>إذا ما بقي كلمة بالحرف ينتقل تلقائياً لكلمة جديدة.</li><li>زر «لا يوجد كلمة بهذا الحرف» إذا متأكد ما فيه.</li></ul>
+      <div id="err" class="err"></div>
+      <button class="btn block" id="go">ابدأ التحدي</button>
+    </aside>
   </div>
   <div id="run"></div>
 </main>
@@ -81,10 +87,10 @@ function startChain(pool, title) {
     cur = { word, entries: entriesForWord(word) };
     letter = null;
     screen(`
-      <div class="qlabel">اكتب مرادف هذه الكلمة بالإنجليزي</div>
-      <div class="qprompt en">${esc(word)}</div>
+      <div class="qcard"><div class="qlabel">اكتب مرادف هذه الكلمة بالإنجليزي</div>
+      <div class="qprompt en">${esc(word)}</div></div>
       <input class="text-in en" id="tin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the synonym">
-      <div class="actions"><button class="btn" id="chk">تحقق ✓</button></div>`, note);
+      <div class="actions"><button class="btn" id="chk">تحقق</button></div>`, note);
     bindInput(checkSynonym);
   }
 
@@ -98,11 +104,11 @@ function startChain(pool, title) {
     results.push({ ok, user: val, q: { entry, level: 'pro', en: true, label: 'مرادف الكلمة', prompt: `<span class="en">${esc(cur.word)}</span>`, correct: cur.entries.map(counterpart).join(' / ') } });
     log.push({ t: `${cur.word} → ${correct}`, ok });
     const L = correct.trim().slice(-1).toLowerCase();
-    const fb = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="t">${ok ? '✔ صحيح' : '✘ خطأ'}</div>
+    const fb = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="t">${ok ? 'إجابة صحيحة' : 'إجابة خاطئة'}</div>
       ${ok ? '' : `<div>المرادف الصحيح: <b class="en">${esc(correct)}</b></div>`}${infoHtml(entry, 'pro')}</div>`;
-    if (!avail().length) { screen(fb + '<div class="msgbox">🎉 انتهت كل كلمات النطاق!</div><div class="actions"><button class="btn" id="nx">عرض النتيجة</button></div>'); $('#nx').onclick = finish; $('#nx').focus(); return; }
+    if (!avail().length) { screen(fb + '<div class="msgbox">انتهت كل كلمات النطاق!</div><div class="actions"><button class="btn" id="nx">عرض النتيجة</button></div>'); $('#nx').onclick = finish; $('#nx').focus(); return; }
     const nextHasLetter = avail().some(e => startsWith(e, L));
-    screen(fb + `<div class="actions"><button class="btn" id="nx">متابعة ←</button></div>`);
+    screen(fb + `<div class="actions"><button class="btn" id="nx">متابعة</button></div>`);
     $('#nx').focus();
     $('#nx').onclick = () => {
       if (nextHasLetter) askLetter(L);
@@ -113,11 +119,11 @@ function startChain(pool, title) {
   function askLetter(L, note) {
     letter = L;
     screen(`
-      <div class="qlabel">آخر حرف هو</div>
-      <div style="text-align:center"><span class="letter en">${L.toUpperCase()}</span></div>
-      <div class="qlabel">اكتب كلمة من نفس النطاق تبدأ بهذا الحرف</div>
+      <div class="qcard"><div class="qlabel">آخر حرف هو</div>
+      <span class="letter en">${L.toUpperCase()}</span>
+      <div class="qlabel">اكتب كلمة من نفس النطاق تبدأ بهذا الحرف</div></div>
       <input class="text-in en" id="tin" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Word starting with ${L.toUpperCase()}">
-      <div class="actions"><button class="btn" id="chk">تحقق ✓</button><button class="btn ghost" id="none">🚫 لا يوجد كلمة بهذا الحرف</button></div>`, note);
+      <div class="actions"><button class="btn" id="chk">تحقق</button><button class="btn ghost" id="none">لا يوجد كلمة بهذا الحرف</button></div>`, note);
     bindInput(checkLetterWord);
     $('#none').onclick = noWord;
   }
@@ -129,28 +135,28 @@ function startChain(pool, title) {
     if (!inRange.length) return askLetter(letter, `الكلمة «${esc(val)}» غير موجودة في هذا النطاق. حاول مرة ثانية.`);
     if (!inRange.some(e => !used.has(e.id))) return askLetter(letter, `الكلمة «${esc(val)}» استُخدمت من قبل. اكتب كلمة أخرى.`);
     const w = words(inRange.find(e => !used.has(e.id))).find(x => normEn(x) === v);
-    askSynonym(w, `✔ ممتاز! «${esc(w)}» موجودة. الآن اكتب مرادفها.`);
+    askSynonym(w, `ممتاز! «${esc(w)}» موجودة. الآن اكتب مرادفها.`);
   }
 
   function noWord() {
     const list = avail().filter(e => startsWith(e, letter));
-    if (!list.length) return randomStart('✔ صحيح، لا يوجد. ننتقل لكلمة جديدة.');
+    if (!list.length) return randomStart('صحيح، لا يوجد. ننتقل لكلمة جديدة.');
     letterMistakes++;
     const ws = list.flatMap(e => words(e).filter(w => w.toLowerCase().startsWith(letter)));
     const e = list[0];
     results.push({ ok: false, user: 'لا يوجد كلمة بهذا الحرف', q: { entry: e, level: 'pro', en: true, label: 'كلمة تبدأ بحرف', prompt: `<span class="en">${letter.toUpperCase()}</span>`, correct: ws.join(' / ') } });
-    log.push({ t: `${letter.toUpperCase()} → ✘`, ok: false });
+    log.push({ t: `${letter.toUpperCase()} → لا يوجد`, ok: false });
     const w = pick(ws);
-    askSynonym(w, `✘ يوجد كلمات بحرف «${letter.toUpperCase()}» في النطاق: <b class="en">${ws.map(esc).join('، ')}</b>. نكمل بالكلمة «${esc(w)}».`);
+    askSynonym(w, `خطأ، يوجد كلمات بحرف «${letter.toUpperCase()}» في النطاق: <b class="en">${ws.map(esc).join('، ')}</b>. نكمل بالكلمة «${esc(w)}».`);
   }
 
   function screen(html, note) {
     const good = results.filter(r => r.ok).length, bad = results.length - good;
     root.innerHTML = `
-      <div class="card">
-        <div class="qtop"><span>${esc(title)}</span><span>المستخدمة: ${used.size} من ${pool.length}</span><span>✔ ${good} &nbsp; ✘ ${bad}</span></div>
+      <div class="card quiz">
+        <div class="qtop"><span>${esc(title)} · المستخدمة ${used.size} من ${pool.length}</span><span class="sc"><span class="g">صح ${good}</span><span class="r">خطأ ${bad}</span></span></div>
         <div class="bar"><i style="width:${used.size / pool.length * 100}%"></i></div>
-        ${note ? `<div class="msgbox" style="margin-bottom:14px">${note}</div>` : ''}
+        ${note ? `<div class="msgbox">${note}</div>` : ''}
         ${html}
         <div class="chainlog">${log.slice(-12).map(l => `<span class="${l.ok ? 'ok' : 'bad'}">${esc(l.t)}</span>`).join('')}</div>
         <div class="actions"><button class="btn ghost" id="stop">إنهاء التحدي</button></div>

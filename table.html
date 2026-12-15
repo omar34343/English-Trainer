@@ -6,7 +6,7 @@
 <title>جدول الـ 99 كلمة | منصة عمر محمد وضاح لتدريب الكلمات الإنجليزية</title>
 <meta name="claude:search" content="Arabic-language vocabulary trainer for 99 English words with translations, synonyms and example sentences. Includes a full word table with normal and slow pronunciation, a last-letter word chain challenge, translation, sentence, spelling and comprehensive quizzes with mistake review. Dark navy flashcard-style study app.">
 <meta name="description" content="تدريب واختبار 99 كلمة إنجليزية مع الترجمة والمرادفات والجمل — عمر محمد وضاح">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#2340e0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -18,23 +18,23 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-77QRLRNJNX');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main class="wrap" style="max-width:1200px">
-  <h2 class="page-title">📋 جدول الـ 99 كلمة</h2>
-  <p class="page-sub">🔊 نطق عادي — 🐢 نطق بطيء. أخفِ أي عمود للمراجعة، واضغط على الخلية المخفية لإظهارها.</p>
+<main class="wrap" style="max-width:1240px">
+  <div class="page-head"><h2 class="page-title">جدول الـ 99 كلمة</h2>
+  <p class="page-sub">زر السماعة للنطق العادي، وزر 0.5× للنطق البطيء. أخفِ أي عمود للمراجعة، واضغط على الخلية المخفية عشان تظهر.</p></div>
   <div class="card">
     <div class="toolbar">
-      <div class="toggles" id="toggles"></div>
-      <input class="search" id="q" placeholder="🔍 بحث برقم أو كلمة أو معنى">
+      <div class="toggles"><span class="t">إخفاء:</span><span class="toggles" id="toggles"></span></div>
+      <input class="search" id="q" placeholder="بحث برقم أو كلمة أو معنى">
     </div>
     <div class="toolbar">
-      <div class="toggles">
+      <div class="toggles"><span class="t">عرض:</span>
         <button class="chip" data-f="1-99">الكل</button><button class="chip" data-f="1-50">1 – 50</button><button class="chip" data-f="51-99">51 – 99</button>
       </div>
-      <div class="toggles"><button class="chip" id="showAll">👁️ إظهار كل الخلايا</button><button class="chip" id="rehide">🙈 إعادة الإخفاء</button></div>
+      <div class="toggles"><button class="chip" id="showAll">إظهار كل الخلايا</button><button class="chip" id="rehide">إعادة الإخفاء</button></div>
     </div>
     <div class="tbl-wrap"><table>
       <thead><tr><th>N</th><th data-c="a">A</th><th data-c="tr">الترجمة</th><th data-c="b">B</th><th data-c="s">Example Sentence</th></tr></thead>
@@ -46,7 +46,7 @@
 <script src="js/core.js"></script>
 <script>
 renderHeader();
-const COLS = [['a', 'إخفاء A'], ['tr', 'إخفاء الترجمة'], ['b', 'إخفاء B'], ['s', 'إخفاء الجمل']];
+const COLS = [['a', 'A'], ['tr', 'الترجمة'], ['b', 'B'], ['s', 'الجمل']];
 let hidden = new Set(JSON.parse(localStorage.getItem('tbl_hidden') || '[]'));
 let range = [1, 99];
 $('#toggles').innerHTML = COLS.map(([c, t]) => `<button class="chip" data-c="${c}">${t}</button>`).join('');

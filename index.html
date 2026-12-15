@@ -6,7 +6,7 @@
 <title>الرئيسية | منصة عمر محمد وضاح لتدريب الكلمات الإنجليزية</title>
 <meta name="claude:search" content="Arabic-language vocabulary trainer for 99 English words with translations, synonyms and example sentences. Includes a full word table with normal and slow pronunciation, a last-letter word chain challenge, translation, sentence, spelling and comprehensive quizzes with mistake review. Dark navy flashcard-style study app.">
 <meta name="description" content="تدريب واختبار 99 كلمة إنجليزية مع الترجمة والمرادفات والجمل — عمر محمد وضاح">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#2340e0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -18,34 +18,53 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-77QRLRNJNX');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <h2>تدرّب على <em>99 كلمة</em> واختبر نفسك بطريقتك</h2>
+      <p>جدول كامل بالنطق، وتحدي آخر حرف، واختبارات للترجمة والجمل والسبلنق، مع مراجعة لكل خطأ ونموذج جديد في كل مرة.</p>
+      <div class="actions"><a class="btn" href="comprehensive.html">ابدأ الاختبار الشامل</a><a class="btn ghost" href="table.html">افتح الجدول</a></div>
+    </div>
+    <div>
+      <div class="deck">
+        <div class="wcard back1"></div><div class="wcard back2"></div>
+        <div class="wcard" id="wc"></div>
+      </div>
+      <div class="actions" style="margin-top:34px"><button class="btn ghost" id="another" style="color:#fff;border-color:rgba(255,255,255,.45)">كلمة أخرى</button></div>
+    </div>
+  </div>
+</section>
 <main class="wrap">
-  <h2 class="page-title">منصة تدريب واختبار الـ 99 كلمة</h2>
-  <p class="page-sub">اختر القسم اللي تبغاه — كل قسم في صفحة مستقلة</p>
-  <div class="grid">
-    <a class="card home-card" href="table.html"><div class="ico">📋</div><h3>جدول الـ 99 كلمة</h3><p>الكلمات كاملة مع الجمل، ناطق صوتي عادي وبطيء، وإخفاء الأعمدة للمراجعة.</p></a>
-    <a class="card home-card" href="chain.html"><div class="ico">🔗</div><h3>تحدي آخر حرف</h3><p>اكتب المرادف، ثم كلمة تبدأ بآخر حرف منه… كتابة فقط.</p></a>
-    <a class="card home-card" href="quiz.html"><div class="ico">📝</div><h3>اختبار الكلمات والترجمة</h3><p>مقالي أو اختيارات، مستوى عادي (A والترجمة) أو محترف (A ⇄ B).</p></a>
-    <a class="card home-card" href="sentences.html"><div class="ico">🧩</div><h3>اختبار الجمل</h3><p>أكمل الفراغ في جمل الملف بالكلمة الأساسية الصحيحة.</p></a>
-    <a class="card home-card" href="spelling.html"><div class="ico">🔤</div><h3>اختبار السبلنق</h3><p>أربع خيارات متشابهة جداً، اختر الكتابة الصحيحة.</p></a>
-    <a class="card home-card" href="comprehensive.html"><div class="ico">🏆</div><h3>الاختبار الشامل</h3><p>خيارات متعددة تجمع كل أنواع الأسئلة حسب المستوى.</p></a>
-  </div>
-  <div class="card" style="margin-top:14px">
-    <b>📱 تثبيته كتطبيق:</b>
-    <span class="hint">من المتصفح في الجوال اختر «إضافة إلى الشاشة الرئيسية» (آيفون: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»)، ويشتغل حتى بدون إنترنت.</span>
-    <div class="actions hidden" id="installBox"><button class="btn" id="installBtn">⬇️ تثبيت التطبيق</button></div>
-  </div>
+  <div class="sec-head"><h3>الأقسام</h3><span class="hint">كل قسم في صفحة مستقلة</span></div>
+  <div class="bento" id="bento"></div>
 </main>
 <script src="js/data.js"></script>
 <script src="js/core.js"></script>
 <script>
 renderHeader();
+const SECTIONS = [
+  ['table.html', 'table', 'جدول الـ 99 كلمة', 'الكلمات كاملة مع الجمل، نطق عادي وبطيء لكل كلمة وجملة، وإخفاء الأعمدة للمراجعة.', 'big'],
+  ['chain.html', 'chain', 'تحدي آخر حرف', 'اكتب المرادف، ثم كلمة تبدأ بآخر حرف منه. كتابة فقط.', 'hot'],
+  ['quiz.html', 'quiz', 'الكلمات والترجمة', 'مقالي أو اختيارات، مستوى عادي أو محترف.', ''],
+  ['sentences.html', 'sent', 'اختبار الجمل', 'أكمل الفراغ في جمل الملف بالكلمة الصحيحة.', ''],
+  ['spelling.html', 'spell', 'اختبار السبلنق', 'أربع كتابات متشابهة جداً، اختر الصحيحة.', ''],
+  ['comprehensive.html', 'trophy', 'الاختبار الشامل', 'كل أنواع الأسئلة في اختبار واحد، كله اختيارات متعددة بمستوى عادي أو محترف.', 'big'],
+];
+$('#bento').innerHTML = SECTIONS.map(([h, ic, t, d, c]) => `<a class="tile ${c}" href="${h}"><span class="ic">${icon(ic)}</span><h4>${t}</h4><p>${d}</p><span class="go">افتح القسم ←</span></a>`).join('') + `<div class="tile install"><span class="ic">${icon('phone')}</span><h4>ثبّته كتطبيق</h4><p>من المتصفح اختر «إضافة إلى الشاشة الرئيسية» (في الآيفون: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»)، ويشتغل بدون إنترنت.</p><button class="btn hidden" id="installBtn">تثبيت التطبيق</button></div>`;
+function showWord() {
+  const w = pick(WORDS);
+  $('#wc').innerHTML = `<div class="row"><span class="wnum">رقم ${w.id}</span>${spkButtons(w.a)}</div>
+    <div><div class="wa en">${esc(w.a)}</div><div class="wtr">${esc(w.tr)}</div></div>
+    <div><div class="wb en">= ${esc(w.b)}</div><div class="ws en">${sentenceHtml(w)}</div></div>`;
+}
+$('#another').onclick = showWord; showWord();
 let deferred;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBox').classList.remove('hidden'); });
-$('#installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBox').classList.add('hidden'); };
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').classList.remove('hidden'); });
+$('#installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBtn').classList.add('hidden'); };
 </script>
 </body>
 </html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>اختبار الجمل | منصة عمر محمد وضاح لتدريب الكلمات الإنجليزية</title>
+<meta name="description" content="تدريب واختبار 99 كلمة إنجليزية مع الترجمة والمرادفات والجمل — عمر محمد وضاح">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="99 كلمة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Google tag (gtag.js) - إحصائيات زوار الموقع -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-77QRLRNJNX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-77QRLRNJNX');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <h2 class="page-title">🧩 اختبار الجمل</h2>
+  <p class="page-sub">تظهر جملة من الملف مع فراغ مكان الكلمة المغمقة، واختر الكلمة الصحيحة من 4 خيارات كلها من كلمات جمل الملف.</p>
+  <div id="setup" class="card">
+    <div id="range"></div>
+    <div id="err" class="err"></div>
+    <button class="btn block" id="go">ابدأ الاختبار 🚀</button>
+  </div>
+  <div id="run"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script>
+renderHeader();
+const R = rangePicker($('#range'), 'sent');
+function settings() { $('#run').innerHTML = ''; $('#setup').classList.remove('hidden'); }
+$('#go').onclick = () => {
+  const r = R.get(); if (!r) { $('#err').textContent = 'اكتب نطاق صحيح بين 1 و 99'; return; }
+  $('#setup').classList.add('hidden');
+  runQuiz($('#run'), { key: 'sent', title: `اختبار الجمل (${r.from}–${r.to})`, level: 'pro', entries: r.entries, onSettings: settings,
+    build: ents => shuffle(ents).map(qSentence) });
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>جدول الـ 99 كلمة | منصة عمر محمد وضاح لتدريب الكلمات الإنجليزية</title>
+<meta name="description" content="تدريب واختبار 99 كلمة إنجليزية مع الترجمة والمرادفات والجمل — عمر محمد وضاح">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="99 كلمة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Google tag (gtag.js) - إحصائيات زوار الموقع -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-77QRLRNJNX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-77QRLRNJNX');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap" style="max-width:1200px">
+  <h2 class="page-title">📋 جدول الـ 99 كلمة</h2>
+  <p class="page-sub">🔊 نطق عادي — 🐢 نطق بطيء. أخفِ أي عمود للمراجعة، واضغط على الخلية المخفية لإظهارها.</p>
+  <div class="card">
+    <div class="toolbar">
+      <div class="toggles" id="toggles"></div>
+      <input class="search" id="q" placeholder="🔍 بحث برقم أو كلمة أو معنى">
+    </div>
+    <div class="toolbar">
+      <div class="toggles">
+        <button class="chip" data-f="1-99">الكل</button><button class="chip" data-f="1-50">1 – 50</button><button class="chip" data-f="51-99">51 – 99</button>
+      </div>
+      <div class="toggles"><button class="chip" id="showAll">👁️ إظهار كل الخلايا</button><button class="chip" id="rehide">🙈 إعادة الإخفاء</button></div>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>N</th><th data-c="a">A</th><th data-c="tr">الترجمة</th><th data-c="b">B</th><th data-c="s">Example Sentence</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script>
+renderHeader();
+const COLS = [['a', 'إخفاء A'], ['tr', 'إخفاء الترجمة'], ['b', 'إخفاء B'], ['s', 'إخفاء الجمل']];
+let hidden = new Set(JSON.parse(localStorage.getItem('tbl_hidden') || '[]'));
+let range = [1, 99];
+$('#toggles').innerHTML = COLS.map(([c, t]) => `<button class="chip" data-c="${c}">${t}</button>`).join('');
+$('#tb').innerHTML = WORDS.map(w => `
+  <tr data-id="${w.id}" data-q="${esc((w.id + ' ' + w.a + ' ' + w.b + ' ' + normAr(w.tr)).toLowerCase())}">
+    <td class="n">${w.id}</td>
+    <td class="a" data-c="a"><div class="cell"><span class="content en">${esc(w.a)}</span>${spkButtons(w.a)}</div></td>
+    <td class="tr" data-c="tr"><div class="cell"><span class="content">${esc(w.tr)}</span></div></td>
+    <td class="b" data-c="b"><div class="cell"><span class="content en">${esc(w.b)}</span>${spkButtons(w.b)}</div></td>
+    <td class="s" data-c="s"><div class="cell"><span class="content">${sentenceHtml(w)}</span>${spkButtons(w.s)}</div></td>
+  </tr>`).join('');
+function applyHide() {
+  document.querySelectorAll('#toggles .chip').forEach(b => b.classList.toggle('on', hidden.has(b.dataset.c)));
+  document.querySelectorAll('#tb td[data-c]').forEach(td => td.classList.toggle('hid', hidden.has(td.dataset.c)));
+  localStorage.setItem('tbl_hidden', JSON.stringify([...hidden]));
+}
+document.querySelectorAll('#toggles .chip').forEach(b => b.onclick = () => { hidden.has(b.dataset.c) ? hidden.delete(b.dataset.c) : hidden.add(b.dataset.c); applyHide(); });
+$('#tb').addEventListener('click', e => { const td = e.target.closest('td.hid'); if (td) td.classList.remove('hid'); });
+$('#showAll').onclick = () => document.querySelectorAll('#tb td.hid').forEach(td => td.classList.remove('hid'));
+$('#rehide').onclick = applyHide;
+function filter() {
+  const q = normAr($('#q').value) || $('#q').value.toLowerCase().trim();
+  const qq = $('#q').value.toLowerCase().trim();
+  document.querySelectorAll('#tb tr').forEach(tr => {
+    const id = +tr.dataset.id;
+    const inR = id >= range[0] && id <= range[1];
+    const m = !qq || tr.dataset.q.includes(qq) || (q && tr.dataset.q.includes(q));
+    tr.classList.toggle('hidden', !(inR && m));
+  });
+  document.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === range.join('-')));
+}
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { range = b.dataset.f.split('-').map(Number); filter(); });
+$('#q').oninput = filter;
+applyHide(); filter();
+</script>
+</body>
+</html>

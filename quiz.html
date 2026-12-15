@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>اختبار الكلمات والترجمة | منصة عمر محمد وضاح لتدريب الكلمات الإنجليزية</title>
+<meta name="description" content="تدريب واختبار 99 كلمة إنجليزية مع الترجمة والمرادفات والجمل — عمر محمد وضاح">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="99 كلمة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Google tag (gtag.js) - إحصائيات زوار الموقع -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-77QRLRNJNX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-77QRLRNJNX');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <h2 class="page-title">📝 اختبار الكلمات والترجمة</h2>
+  <div id="setup" class="card">
+    <div id="range"></div>
+    <div class="field"><span class="label">طريقة الإجابة</span><div id="kind"></div></div>
+    <div class="field"><span class="label">المستوى</span><div id="level"></div></div>
+    <div class="field"><span class="label">الاتجاه</span><div id="dirN"></div><div id="dirP"></div></div>
+    <div id="err" class="err"></div>
+    <button class="btn block" id="go">ابدأ الاختبار 🚀</button>
+  </div>
+  <div id="run"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script>
+renderHeader();
+const R = rangePicker($('#range'), 'quiz');
+const kind = segmented($('#kind'), [['text', 'مقالي (كتابة)'], ['mcq', 'اختيارات (4 خيارات)']], 'quiz_kind', 'mcq');
+const dirN = segmented($('#dirN'), [['ea', 'إنجليزي ← عربي'], ['ae', 'عربي ← إنجليزي'], ['mix', 'ملخبط بين الاثنين']], 'quiz_dirN', 'mix');
+const dirP = segmented($('#dirP'), [['ab', 'A ← B', 'يعطيك A وتجيب مرادفه B'], ['ba', 'B ← A', 'يعطيك B وتجيب مرادفه A'], ['mix', 'ملخبط بينهم']], 'quiz_dirP', 'mix');
+const level = segmented($('#level'), [['normal', 'المستوى العادي (المبتدئ)', 'العمود A والترجمة فقط'], ['pro', 'المستوى المحترف', 'بدون ترجمة: A ⇄ B']], 'quiz_level', 'normal');
+level.onChange(v => { $('#dirN').classList.toggle('hidden', v !== 'normal'); $('#dirP').classList.toggle('hidden', v !== 'pro'); });
+function settings() { $('#run').innerHTML = ''; $('#setup').classList.remove('hidden'); }
+$('#go').onclick = () => {
+  const r = R.get(); if (!r) { $('#err').textContent = 'اكتب نطاق صحيح بين 1 و 99'; return; }
+  $('#err').textContent = '';
+  const k = kind.get(), lv = level.get(), d = lv === 'normal' ? dirN.get() : dirP.get();
+  const title = `الكلمات والترجمة — ${lv === 'normal' ? 'عادي' : 'محترف'} — ${k === 'mcq' ? 'اختيارات' : 'مقالي'} (${r.from}–${r.to})`;
+  $('#setup').classList.add('hidden');
+  runQuiz($('#run'), {
+    key: 'quiz', title, level: lv, entries: r.entries, onSettings: settings,
+    build: ents => shuffle(ents).map(e => {
+      const dd = d === 'mix' ? pick(lv === 'normal' ? ['ea', 'ae'] : ['ab', 'ba']) : d;
+      if (lv === 'normal') return dd === 'ea' ? qEnToAr(e, r.entries, k) : qArToEn(e, r.entries, k);
+      return qSyn(e, r.entries, k, dd);
+    }),
+  });
+};
+</script>
+</body>
+</html>

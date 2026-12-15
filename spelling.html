@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>اختبار السبلنق | منصة عمر محمد وضاح لتدريب الكلمات الإنجليزية</title>
+<meta name="description" content="تدريب واختبار 99 كلمة إنجليزية مع الترجمة والمرادفات والجمل — عمر محمد وضاح">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="99 كلمة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Google tag (gtag.js) - إحصائيات زوار الموقع -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-77QRLRNJNX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-77QRLRNJNX');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <h2 class="page-title">🔤 اختبار السبلنق (الإملاء)</h2>
+  <p class="page-sub">4 خيارات متشابهة جداً — الخيارات الخاطئة مبدّلة الحروف بفرق بسيط.</p>
+  <div id="setup" class="card">
+    <div id="range"></div>
+    <div class="field"><span class="label">المستوى</span><div id="level"></div></div>
+    <div id="err" class="err"></div>
+    <button class="btn block" id="go">ابدأ الاختبار 🚀</button>
+  </div>
+  <div id="run"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script>
+renderHeader();
+const R = rangePicker($('#range'), 'spell');
+const level = segmented($('#level'), [['normal', 'المستوى العادي (المبتدئ)', 'الترجمة ← سبلنق العمود A'], ['pro', 'المستوى المحترف', 'A و B والترجمة']], 'spell_level', 'normal');
+function settings() { $('#run').innerHTML = ''; $('#setup').classList.remove('hidden'); }
+function proSpell(e) {
+  const t = pick(['a', 'b']);
+  const p = pick(['tr', t === 'a' ? 'b' : 'a']);
+  return qSpell(e, t, p, 'pro');
+}
+$('#go').onclick = () => {
+  const r = R.get(); if (!r) { $('#err').textContent = 'اكتب نطاق صحيح بين 1 و 99'; return; }
+  const lv = level.get();
+  $('#setup').classList.add('hidden');
+  runQuiz($('#run'), { key: 'spell', title: `السبلنق — ${lv === 'normal' ? 'عادي' : 'محترف'} (${r.from}–${r.to})`, level: lv, entries: r.entries, onSettings: settings,
+    build: ents => shuffle(ents).map(e => lv === 'normal' ? qSpell(e, 'a', 'tr', 'normal') : proSpell(e)) });
+};
+</script>
+</body>
+</html>

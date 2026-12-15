@@ -38,6 +38,16 @@ function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { co
 const pick = a => a[rnd(a.length)];
 const normEn = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
 
+/* زر يحتاج ضغطة ثانية للتأكيد (بدل نوافذ التأكيد المنبثقة) */
+function confirmBtn(btn, action, needConfirm = () => true) {
+  const label = btn.textContent;
+  btn.onclick = () => {
+    if (!needConfirm() || btn.dataset.armed) return action();
+    btn.dataset.armed = '1'; btn.textContent = 'اضغط مرة ثانية للتأكيد'; btn.classList.add('danger');
+    setTimeout(() => { delete btn.dataset.armed; btn.textContent = label; btn.classList.remove('danger'); }, 3000);
+  };
+}
+
 /* ---------- النطق ---------- */
 let VOICE = null;
 function loadVoice() {
@@ -46,7 +56,7 @@ function loadVoice() {
 }
 if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
 function speak(text, slow) {
-  if (!('speechSynthesis' in window)) { alert('المتصفح لا يدعم النطق الصوتي'); return; }
+  if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-US'; if (VOICE) u.voice = VOICE;
@@ -271,7 +281,7 @@ function runQuiz(root, cfg) {
       function doText() { if (!tin.value.trim()) { tin.focus(); return; } tin.disabled = true; $('#chk', ans).disabled = true; submit(tin.value.trim()); }
     }
     $('#next', root).onclick = next;
-    $('#stop', root).onclick = () => { if (results.length === 0 || confirm('إنهاء الاختبار وعرض النتيجة؟')) finish(); };
+    confirmBtn($('#stop', root), finish, () => results.length > 0);
   }
 
   function submit(val, btn) {

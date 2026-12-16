@@ -1,6 +1,6 @@
 // يخزّن الاختبار ليشتغل بدون إنترنت، ويجيب آخر نسخة لما يكون فيه إنترنت
-const CACHE = 'redox-v1';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'redox-v2';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/favicon-32.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap';
 
 self.addEventListener('install', e => {

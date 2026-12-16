@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الأكسدة والاختزال</title>
+<meta name="claude:search" content="Arabic interactive chemistry quiz on oxidation and reduction (redox) with 30 multiple-choice questions and 15 true/false statements. Questions appear one at a time with instant feedback and explanations, shuffle into a new version each attempt, and end with a score ring, mistake review and a full answer key.">
+<meta name="theme-color" content="#2340e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الأكسدة والاختزال">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0d1226);--soft:light-dark(#eef1ff,#161d3a);--soft2:light-dark(#f7f8ff,#121831);--card:light-dark(#fff,#141b36);
+  --ink:light-dark(#141a33,#eef1ff);--muted:light-dark(#5b6385,#9aa3c7);--line:light-dark(#e2e6f5,#26305a);
+  --pri:light-dark(#2340e0,#5b74ff);--pri-d:light-dark(#1a31b3,#7b90ff);--band:light-dark(#2340e0,#18227a);
+  --acc:light-dark(#ff5a36,#ff7a5c);--acc-soft:light-dark(#fff0eb,#3a1d17);
+  --ok:light-dark(#11905a,#3ad08a);--ok-soft:light-dark(#e6f7ef,#0f2e22);--bad:light-dark(#d92d49,#ff6b83);--bad-soft:light-dark(#fdecef,#3a1520);
+  --r:20px;--shadow:0 1px 2px rgba(20,26,51,.06),0 8px 24px light-dark(rgba(35,64,224,.08),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Readex Pro','Segoe UI',Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.f{direction:ltr;unicode-bidi:isolate;font-weight:700;white-space:nowrap}
+header{background:var(--band);color:#fff;padding:24px 18px 30px}
+.hin{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:800}
+header p{margin:6px 0 0;opacity:.85}
+.chip0{background:rgba(255,255,255,.14);border-radius:16px;padding:10px 16px;font-weight:600;font-size:15px}
+.chip0 b{font-size:24px}
+main{max-width:1000px;margin:0 auto;padding:26px 18px 10px}
+h2{margin:0 0 6px;font-size:clamp(26px,4vw,36px);line-height:1.15}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.card+.card{margin-top:16px}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--soft);border-radius:var(--r);padding:22px}
+.side h3{margin:0 0 6px}
+.side ul{margin:6px 0 18px;padding-inline-start:18px;color:var(--muted)}
+.label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:17px;margin-bottom:10px}
+.step{width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:14px}
+.field{margin-bottom:22px}
+.seg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt-s{min-height:44px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;text-align:start}
+.opt-s small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.opt-s.on{border-color:var(--pri);background:var(--soft);color:var(--pri)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:14px;border:2px solid transparent;background:var(--pri);color:#fff;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--pri-d)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--pri);color:var(--pri)}
+.btn.warn{background:var(--acc)}
+.btn.danger{background:var(--bad)}
+.btn.block{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.quiz{max-width:780px;margin:0 auto}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);font-weight:600}
+.sc{display:flex;gap:8px}.sc span{padding:2px 10px;border-radius:99px;font-weight:700}
+.sc .g{background:var(--ok-soft);color:var(--ok)}.sc .r{background:var(--bad-soft);color:var(--bad)}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:12px 0 20px}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:width .3s}
+.qcard{background:var(--soft);border-radius:24px;padding:24px 20px;margin-bottom:18px}
+.qlabel{color:var(--muted);font-weight:600;font-size:14px}
+.qtext{font-size:clamp(19px,3vw,23px);font-weight:700;line-height:1.8;margin-top:6px}
+.eq{display:block;direction:ltr;text-align:center;margin:12px 0 0;padding:10px;border-radius:14px;background:var(--card);font-weight:700;font-size:clamp(16px,3vw,21px);overflow-x:auto;white-space:nowrap}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:18px;font-weight:600;cursor:pointer;text-align:start}
+.opt .k{flex:none;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-size:15px;font-weight:700}
+.opt .v{flex:1}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:16px 18px;border-radius:18px}
+.fb.ok{background:var(--ok-soft)}.fb.bad{background:var(--bad-soft)}
+.fb .t{font-size:18px;font-weight:800}.fb.ok .t{color:var(--ok)}.fb.bad .t{color:var(--bad)}
+.ex{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
+@media(max-width:600px){.score{grid-template-columns:minmax(0,1fr);text-align:center}.score .actions,.stats{justify-content:center}}
+.ring{width:170px;height:170px;border-radius:50%;margin:0 auto;display:grid;place-items:center}
+.ring div{width:134px;height:134px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:40px;font-weight:800}
+.score h3{margin:0;font-size:28px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat{background:var(--soft);border-radius:12px;padding:6px 14px;font-weight:700;font-size:15px}
+.stat.ok{background:var(--ok-soft);color:var(--ok)}.stat.bad{background:var(--bad-soft);color:var(--bad)}
+.score .actions{justify-content:flex-start}
+.mlist{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px}
+.mist{border-radius:18px;padding:16px;background:var(--soft2);border:1px solid var(--line)}
+.mist .q{font-weight:700;margin-bottom:8px}
+.ans{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px}
+.ua{color:var(--bad);font-weight:700}.ca{color:var(--ok);font-weight:700}
+.hint{color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--pri)}
+.key{counter-reset:k}
+.key li{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:var(--soft2);border:1px solid var(--line);list-style:none}
+.key ol{padding:0;margin:0}
+.key .opts-l{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;color:var(--muted)}
+.key .opts-l .c{color:var(--ok);font-weight:800}
+.foot{border-top:1px solid var(--line);margin-top:40px;text-align:center;color:var(--muted);padding:24px 16px 32px}
+.foot b{color:var(--ink)}
+.hidden{display:none!important}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.hb{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.hb:hover{background:rgba(255,255,255,.12)}
+.hb.folder{background:#fff;color:var(--band);border-color:#fff}
+.hb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.cnt{min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:14px}
+.cnt.zero{background:light-dark(#dfe4fb,#2a3466);color:var(--pri)}
+.ref{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border-radius:12px;background:light-dark(#fff7e8,#2c2410);border:1px solid light-dark(#f3d9a4,#5a4718);color:light-dark(#6b4a00,#f5d48a);font-size:14px;line-height:1.5}
+.ref.big{margin-top:14px;font-size:15px}
+.ref b{color:inherit}
+.ref-ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:light-dark(#f8e3b5,#4a3a12)}
+.ref-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:0 auto;width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;box-shadow:var(--shadow);transform:translateY(140%);opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.toast.show{transform:none;opacity:1}
+.toast.bad{background:var(--bad);color:#fff}.toast.ok{background:var(--ok);color:#fff}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.fbig{background:var(--acc-soft);border-radius:18px;padding:14px 22px;text-align:center}
+.fbig b{display:block;font-size:40px;line-height:1;color:var(--acc)}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--pri);font-weight:600}
+.empty{text-align:center}
+.inst{margin-top:16px;padding:14px;border-radius:16px;background:var(--card);border:1px dashed var(--line)}
+.inst p{margin:4px 0}
+.net{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.16)}
+.net i{width:8px;height:8px;border-radius:50%;background:#3ad08a}
+.net.off i{background:#ffb38a}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div><h1>عمر محمد وضاح</h1><p>لا تنسونا من صالح دعواتكم</p></div>
+    <div class="hbtns">
+      <span class="net" id="net"><i></i><span>متصل</span></span>
+      <button class="hb" id="homeBtn">الرئيسية</button>
+      <button class="hb folder" id="folderBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>مجلد الأخطاء<span class="cnt" id="fcount">0</span></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="setup">
+    <h2>اختبار الأكسدة والاختزال</h2>
+    <p class="sub">مبني على أوراق العمل: تعريفات الأكسدة والاختزال، العوامل المؤكسدة والمختزلة، الكهروسالبية، أعداد التأكسد، وأنصاف التفاعلات.</p>
+    <div class="split">
+      <div class="card">
+        <div class="field"><div class="label"><span class="step">1</span>أجزاء الاختبار</div><div class="seg" id="part"></div></div>
+        <div class="field"><div class="label"><span class="step">2</span>صفحات ورقة العمل</div><div class="seg" id="pages"></div></div>
+        <div class="field"><div class="label"><span class="step">3</span>عدد الأسئلة</div><div class="seg" id="count"></div></div>
+      </div>
+      <aside class="side">
+        <h3>كيف يشتغل؟</h3>
+        <ul>
+          <li>سؤال واحد في كل مرة، وتصحيح فوري مع شرح الإجابة.</li>
+          <li>كل مرة تعيد الاختبار ترتيب الأسئلة والخيارات يتغير.</li>
+          <li>في النهاية مراجعة لكل أخطائك وزر «اختبرني في أخطائي فقط».</li>
+          <li>كل سؤال يوضح مرجعه: الصفحة ورقم السؤال في ورقة العمل.</li>
+          <li>أي إجابة خاطئة تنحفظ تلقائياً في «مجلد الأخطاء»، وتطلع منه لما تجاوبها صح.</li>
+          <li>تقدر تجاوب بالأرقام 1 إلى 4 من الكيبورد.</li>
+        </ul>
+        <button class="btn block" id="go">ابدأ الاختبار</button>
+        <div class="actions" style="margin-top:10px"><button class="btn ghost block" id="keyBtn">نموذج الإجابة كامل</button></div>
+        <div class="inst">
+          <b>ثبّته كتطبيق ويشتغل بدون إنترنت</b>
+          <p class="hint" id="offState">بعد أول فتح مع الإنترنت ينحفظ الاختبار في جهازك.</p>
+          <p class="hint">في الآيفون: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». في أندرويد: قائمة المتصفح ثم «تثبيت التطبيق».</p>
+          <button class="btn block hidden" id="installBtn">تثبيت التطبيق</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section id="run"></section>
+  <section id="keyView" class="hidden"></section>
+  <section id="folderView" class="hidden"></section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer class="foot"><b>عمر محمد وضاح</b> — لا تنسونا من صالح دعواتكم</footer>
+
+<script>
+{
+const F = s => `<span class="f">${s}</span>`;
+const BOOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>';
+// ===== الأسئلة (a = رقم الإجابة الصحيحة من 0 إلى 3) =====
+const MCQ = [
+  {q:'التفاعل الذي تنتقل فيه الإلكترونات من إحدى الذرات إلى ذرة أخرى يُسمّى:', o:['تفاعل الاستبدال','تفاعل الأكسدة والاختزال','تفاعل التكاثف','تفاعل الحذف'], a:1, e:'انتقال الإلكترونات بين الذرات هو تعريف تفاعل الأكسدة والاختزال.'},
+  {q:'كانت الأكسدة تُعرَّف قديماً بأنها تفاعل المادة مع:', o:['الهيدروجين','النيتروجين','الأكسجين','الكربون'], a:2, e:'كانت الأكسدة تُعرَّف قديماً بأنها تفاعل المادة مع الأكسجين.'},
+  {q:'عدد الإلكترونات التي تفقدها الذرة أو تكتسبها عندما تكوّن الأيونات يُسمّى:', o:['عدد التأكسد','العدد الذري','عدد الكتلة','عدد الاختزال'], a:0, e:'عدد الإلكترونات المفقودة أو المكتسبة عند تكوين الأيونات هو عدد التأكسد.'},
+  {q:'العبارة الصحيحة حول التفاعل التالي هي:', eq:'2K + Cl₂ → 2KCl', o:['ذرات الكلور اختُزلت من الصفر إلى +1','ذرات البوتاسيوم تأكسدت من +1 إلى الصفر','ذرات الكلور اختُزلت من −1 إلى الصفر','ذرات البوتاسيوم تأكسدت من الصفر إلى +1'], a:3, e:'يتأكسد البوتاسيوم من الصفر في K إلى +1 في KCl.'},
+  {q:'أيّ المحاليل التالية يُستخدم عاملاً مؤكسداً في إزالة البقع والأصباغ؟', o:['هيبوكلوريت الليثيوم','هيبوكلوريت الكالسيوم','هيبوكلوريت الصوديوم','هيبوكلوريت المغنيسيوم'], a:2, e:'هيبوكلوريت الصوديوم عامل مؤكسد يُستخدم في إزالة البقع والأصباغ.'},
+  {q:'التعريف الصحيح للعامل المؤكسد هو:', o:['المادة التي يحدث لها اختزال وتكتسب إلكترونات','المادة التي يحدث لها اختزال وتفقد إلكترونات','المادة التي تحدث لها أكسدة وتكتسب إلكترونات','المادة التي تحدث لها أكسدة وتفقد إلكترونات'], a:0, e:'العامل المؤكسد يُختزل ويكتسب الإلكترونات.'},
+  {q:'العامل المختزل في التفاعل التالي هو:', eq:'2Al + 2Fe³⁺ → 2Fe + 2Al³⁺', o:['Fe³⁺','Fe','Al','Al³⁺'], f:1, a:2, e:'الألومنيوم يتأكسد إلى Al³⁺، فهو العامل المختزل.'},
+  {q:'العامل المؤكسد في التفاعل التالي هو:', eq:'Fe + 2Ag⁺ → Fe²⁺ + 2Ag', o:['Ag','Fe','Fe²⁺','Ag⁺'], f:1, a:3, e:'أيون الفضة Ag⁺ يُختزل إلى Ag، فهو العامل المؤكسد.'},
+  {q:'العامل المختزل في التفاعل التالي هو:', eq:'Mg + I₂ → MgI₂', o:['Mg','Mg²⁺','I₂','I⁻'], f:1, a:0, e:'المغنيسيوم يتأكسد إلى Mg²⁺، فهو العامل المختزل.'},
+  {q:'العناصر ذات الكهروسالبية المنخفضة تُعدّ:', o:['عوامل مختزلة ضعيفة','عوامل مؤكسدة قوية','عوامل مختزلة قوية','عوامل مؤكسدة ضعيفة'], a:2, e:'العناصر منخفضة الكهروسالبية عوامل مختزلة قوية.'},
+  {q:'العبارة الصحيحة حول الكهروسالبية في الجدول الدوري هي:', o:['تقل من اليسار إلى اليمين خلال الدورة','تزداد من اليسار إلى اليمين خلال الدورة','تزداد من الأعلى إلى الأسفل خلال المجموعة','لا تتغير من الأعلى إلى الأسفل خلال المجموعة'], a:1, e:'تزداد الكهروسالبية من اليسار إلى اليمين خلال الدورة.'},
+  {q:'أقوى العوامل المؤكسدة التالية هو:', o:['الكلور','البروم','اليود','الفلور'], a:3, e:'الفلور أقوى العوامل المؤكسدة بين الخيارات.'},
+  {q:'عدد تأكسد الكلور في مركّب كلورات البوتاسيوم KClO₃ هو:', o:['−4','+4','+5','−5'], f:1, a:2, e:'(+1) + Cl + 3(−2) = 0، إذن Cl = +5'},
+  {q:'عدد تأكسد الكبريت في أيون الكبريتيت SO₃²⁻ هو:', o:['+4','−4','+6','−6'], f:1, a:0, e:'S + 3(−2) = −2، إذن S = +4'},
+  {q:'عدد تأكسد النيتروجين في الأيون NH₄⁺ هو:', o:['+3','−3','+5','−5'], f:1, a:1, e:'N + 4(+1) = +1، إذن N = −3'},
+  {q:'عدد تأكسد الكروم في الأيون CrO₄²⁻ هو:', o:['−3','+3','−6','+6'], f:1, a:3, e:'Cr + 4(−2) = −2، إذن Cr = +6'},
+  {q:'يكون عدد تأكسد الأكسجين +2 في المركّب:', o:['O₂F₂','Na₂O','OF₂','CO₂'], f:1, a:2, e:'في OF₂ يكون الفلور −1 فيكون الأكسجين +2.'},
+  {q:'عدد تأكسد البورون (B) في المركّب Na₂B₄O₇ هو:', o:['+3','+1','+2','+4'], f:1, a:0, e:'2(+1) + 4B + 7(−2) = 0، إذن B = +3'},
+  {q:'يكون عدد تأكسد الفوسفور (P) يساوي +3 في المادة:', o:['Ca₃(PO₄)₂','H₃PO₄','PH₃','H₃PO₃'], f:1, a:3, e:'3(+1) + P + 3(−2) = 0، إذن P = +3 في H₃PO₃'},
+  {q:'عدد تأكسد النيتروجين في الجزيء N₂H₄ هو:', o:['+4','−2','−4','+2'], f:1, a:1, e:'2N + 4(+1) = 0، إذن N = −2'},
+  {q:'عدد تأكسد الكبريت في الأيون S₂O₃²⁻ هو:', o:['+4','−2','+2','+6'], f:1, a:2, e:'2S + 3(−2) = −2، إذن S = +2'},
+  {q:'المركّب الذي يكون فيه عدد تأكسد النيتروجين +4 هو:', o:['HNO₃','N₂O₅','KNO₃','N₂O₄'], f:1, a:3, e:'في N₂O₄: 2N + 4(−2) = 0 إذن N = +4، وفي بقية الخيارات +5.'},
+  {q:'المركّب الذي لا يمكن أن يقوم بدور العامل المؤكسد هو:', o:['H₂S','KMnO₄','SO₃','SO₂'], f:1, a:0, e:'الكبريت في H₂S عند −2 ولا يمكن اختزاله أكثر، فلا يكون عاملاً مؤكسداً.'},
+  {q:'عند تحضير حمض الكبريتيك H₂SO₄ من غاز SO₂ يكون مقدار التغيّر في عدد تأكسد الكبريت:', o:['−2','6','2','8'], f:1, a:2, e:'من +4 في SO₂ إلى +6 في H₂SO₄، فمقدار التغير 2.'},
+  {q:'في التفاعل التالي يحدث لعنصر السيريوم (Ce):', eq:'2Ce + 3Cu²⁺ → 3Cu + 2Ce³⁺', o:['اختزال','أكسدة','اكتساب إلكترونات','يعمل عاملاً مؤكسداً'], a:1, e:'يتحول Ce إلى Ce³⁺، أي يفقد إلكترونات فيتأكسد.'},
+  {q:'المادة التي تقوم بدور العامل المختزل في التفاعل التالي هي:', eq:'MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O', o:['MnO₄⁻','Fe³⁺','Fe²⁺','Mn²⁺'], f:1, a:2, e:'Fe²⁺ يتأكسد إلى Fe³⁺، فهو العامل المختزل.'},
+  {q:'عند اختزال NO₃⁻ إلى NO يكون النيتروجين قد:', o:['اكتسب إلكتروناً واحداً','فقد إلكتروناً واحداً','فقد ثلاثة إلكترونات','اكتسب ثلاثة إلكترونات'], a:3, e:'ينتقل النيتروجين من +5 إلى +2، أي يكتسب ثلاثة إلكترونات.'},
+  {q:'نصف تفاعل الأكسدة في التفاعل التالي هو:', eq:'S²⁻ + I₂ → SO₄²⁻ + I⁻', o:['I₂ + 2e⁻ → 2I⁻','S²⁻ → SO₄²⁻ + 8e⁻','S²⁻ + 8e⁻ → SO₄²⁻','SO₄²⁻ + 8e⁻ → S²⁻'], f:1, a:1, e:'يتأكسد الكبريت من −2 إلى +6 فيفقد 8 إلكترونات.'},
+  {q:'لموازنة الأكسجين في نصف التفاعل التالي يُضاف:', eq:'MnO₄⁻ + 5e⁻ → Mn²⁺', o:['4H₂O إلى المتفاعلات','8H⁺ إلى النواتج','8H⁺ إلى المتفاعلات','4H₂O إلى النواتج'], a:3, e:'تُضاف 4H₂O إلى النواتج لموازنة ذرات الأكسجين الأربع.'},
+  {q:'عند موازنة نصف التفاعل التالي في وسط حمضي، يكون عدد مولات الإلكترونات اللازمة لموازنة الشحنة الكهربائية:', eq:'HNO₂ → NO₃⁻', o:['1','3','2','4'], f:1, a:2, e:'يتغير عدد تأكسد النيتروجين من +3 إلى +5، أي إلكترونان.'},
+];
+const TF = [
+  {q:'عملية الأكسدة هي فقدان ذرة المادة للإلكترونات.', a:true, e:'الأكسدة فقدان للإلكترونات.'},
+  {q:'عملية الاختزال هي فقدان ذرة المادة للإلكترونات.', a:false, e:'الاختزال هو اكتساب الإلكترونات.'},
+  {q:'العامل المختزل هو المادة التي يحدث لها اختزال وتكتسب إلكترونات.', a:false, e:'العامل المختزل هو المادة التي تحدث لها أكسدة وتفقد إلكترونات.'},
+  {q:'عدد تأكسد الكلور في المركّب NaClO₄ يساوي +7.', a:true, e:'(+1) + Cl + 4(−2) = 0، إذن Cl = +7'},
+  {q:'عدد تأكسد الفوسفور في المركّب AlPO₄ يساوي +5.', a:true, e:'Al = +3 والأكسجين 4(−2)، إذن P = +5'},
+  {q:'عدد تأكسد النيتروجين في المركّب HNO₂ يساوي +5.', a:false, e:'عدد تأكسد النيتروجين في HNO₂ هو +3.'},
+  {q:'عدد تأكسد الزرنيخ في الأيون AsO₄³⁻ يساوي +3.', a:false, e:'عدد تأكسد الزرنيخ في AsO₄³⁻ هو +5.'},
+  {q:'عدد تأكسد البزموت (Bi) في المركّب NaBiO₃ يساوي +5.', a:true, e:'(+1) + Bi + 3(−2) = 0، إذن Bi = +5'},
+  {q:'عدد تأكسد الكبريت في حمض الكبريتيك H₂SO₄ يساوي +4.', a:false, e:'عدد تأكسد الكبريت في H₂SO₄ هو +6.'},
+  {q:'في التفاعل التالي يحدث للكلور اختزال.', eq:'2Br⁻ + Cl₂ → Br₂ + 2Cl⁻', a:true, e:'يتحول الكلور من الصفر إلى −1 فيكتسب إلكترونات.'},
+  {q:'يقوم البوتاسيوم بدور العامل المؤكسد في التفاعل التالي.', eq:'2K + Cl₂ → 2KCl', a:false, e:'البوتاسيوم يتأكسد، فهو عامل مختزل.'},
+  {q:'يمكن وصف التفاعل التالي بنصفي التفاعل: Ni → Ni²⁺ + 2e⁻ و Cu²⁺ + 2e⁻ → Cu', eq:'Ni + CuCl₂ → Cu + NiCl₂', a:true, e:'النيكل يفقد إلكترونين والنحاس يكتسب إلكترونين.'},
+  {q:'عند اختزال مول واحد من MnO₄⁻ إلى Mn²⁺ يكون عدد مولات اليود (I₂) الناتجة من أكسدة أيون اليوديد I⁻ مولين.', a:false, e:'يكتسب MnO₄⁻ خمسة إلكترونات، وكل مول I₂ يحتاج إلكترونين، فالناتج 2.5 مول.'},
+  {q:'لموازنة الأكسجين في نصف التفاعل التالي يُضاف 2H₂O إلى المتفاعلات.', eq:'SO₂ → SO₄²⁻ + 2e⁻', a:true, e:'تُضاف 2H₂O إلى المتفاعلات لموازنة ذرتي الأكسجين الناقصتين.'},
+  {q:'من بين جهود الاختزال القياسية (−0.76، +2.87، −3، +0.33)، العامل المختزل الأقوى هو الذي له E° = −3.', a:true, e:'العامل المختزل الأقوى صاحب أقل جهد اختزال (−3)، والمؤكسد الأقوى صاحب أعلى جهد (+2.87).'},
+];
+// المرجع في ورقة العمل: [الصفحة، رقم السؤال في الورقة]
+const PAGE_OF = n => n<=16?1:n<=32?2:n<=48?3:4;
+const MCQ_REF=[1,4,7,8,9,10,13,14,15,16,18,19,20,21,25,27,28,30,31,32,34,35,38,39,42,44,45,47,50,51];
+const TF_REF=[5,6,11,22,23,24,26,29,36,41,43,46,53,49,57];
+const WS='ورقة عمل الأكسدة والاختزال';
+MCQ.forEach((x,i)=>{x.id='m'+i;x.type='mcq';x.n=MCQ_REF[i];x.p=PAGE_OF(x.n)});
+TF.forEach((x,i)=>{x.id='t'+i;x.type='tf';x.o=['صح','خطأ'];x.a=x.a?0:1;x.n=TF_REF[i];x.p=PAGE_OF(x.n)});
+const refHtml=(q,big)=>`<div class="ref${big?' big':''}"><span class="ref-ic">${BOOK}</span><span><b>المرجع:</b> ${WS} · <b>الصفحة ${q.p}</b> · <b>السؤال رقم ${q.n}</b></span></div>`;
+const ALL=[...MCQ,...TF];
+const BY=Object.fromEntries(ALL.map(q=>[q.id,q]));
+
+const $=s=>document.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const optHtml=(q,v)=>q.f?F(v):v;
+
+// ===== مجلد الأخطاء: يُحفظ تلقائياً في المتصفح =====
+const Folder={
+  load(){try{return JSON.parse(store.get('rx_folder')||'{}')}catch(e){return {}}},
+  save(d){store.set('rx_folder',JSON.stringify(d));badge()},
+  add(q,user){const d=this.load();const r=d[q.id]||{wrong:0,at:Date.now()};r.wrong++;r.last=user;r.at=Date.now();d[q.id]=r;this.save(d)},
+  remove(id){const d=this.load();delete d[id];this.save(d)},
+  ids(){return Object.keys(this.load()).filter(id=>BY[id])},
+  clear(){this.save({})}
+};
+function badge(){const n=Folder.ids().length;const b=$('#fcount');b.textContent=n;b.classList.toggle('zero',!n)}
+let toastT;
+function toast(msg,kind){const t=$('#toast');t.innerHTML=msg;t.className='toast show '+(kind||'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',2600)}
+
+function seg(el,items,key,def){
+  let val=store.get(key)||def; if(!items.some(i=>i[0]===val))val=def;
+  el.innerHTML=items.map(([v,t,s])=>`<button type="button" class="opt-s" data-v="${v}">${t}${s?`<small>${s}</small>`:''}</button>`).join('');
+  const set=v=>{val=v;store.set(key,v);el.querySelectorAll('.opt-s').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
+  el.querySelectorAll('.opt-s').forEach(b=>b.onclick=()=>set(b.dataset.v)); set(val);
+  return ()=>val;
+}
+const part=seg($('#part'),[['all','الاختبار كامل','30 اختيار + 15 صواب وخطأ'],['mcq','اختيار من متعدد فقط','30 سؤالاً'],['tf','صواب وخطأ فقط','15 عبارة']],'rx_part','all');
+const pages=seg($('#pages'),[['all','كل الصفحات','الأسئلة 1 – 57'],['1','الصفحة 1','الأسئلة 1 – 16'],['2','الصفحة 2','الأسئلة 17 – 32'],['3','الصفحة 3','الأسئلة 33 – 48'],['4','الصفحة 4','الأسئلة 49 – 57']],'rx_pages','all');
+const count=seg($('#count'),[['all','كل الأسئلة'],['20','20 سؤالاً'],['10','10 أسئلة']],'rx_count','all');
+
+function hideAll(){ document.onkeydown=null; $('#run').innerHTML=''; ['#keyView','#folderView','#setup'].forEach(s=>$(s).classList.add('hidden')); }
+function showSetup(){ hideAll(); $('#setup').classList.remove('hidden'); window.scrollTo({top:0}); }
+$('#go').onclick=()=>{
+  const p=part(); let pool=p==='mcq'?MCQ:p==='tf'?TF:ALL;
+  const pg=pages(); if(pg!=='all')pool=pool.filter(q=>q.p===+pg);
+  if(!pool.length){toast('لا توجد أسئلة بهذا الاختيار','bad');return}
+  const c=count(); let list=shuffle(pool); if(c!=='all')list=list.slice(0,+c);
+  start(list,'اختبار الأكسدة والاختزال'+(pg!=='all'?` · الصفحة ${pg}`:''));
+};
+$('#homeBtn').onclick=showSetup;
+$('#folderBtn').onclick=showFolder;
+$('#keyBtn').onclick=showKey;
+
+function start(list,title,mode){
+  const fromFolder=mode==='folder';
+  // نموذج جديد: ترتيب جديد للأسئلة والخيارات، ولا يبدأ بنفس سؤال البداية السابقة
+  let qs=shuffle(list);
+  const last=store.get('rx_first');
+  if(qs.length>1&&qs[0].id===last){const j=1+rnd(qs.length-1);[qs[0],qs[j]]=[qs[j],qs[0]]}
+  if(qs.length)store.set('rx_first',qs[0].id);
+  qs=qs.map(q=>({q,order:q.type==='tf'?[0,1]:shuffle([0,1,2,3])}));
+  hideAll();
+  const root=$('#run'); let i=0,res=[],answered=false;
+
+  function render(){
+    const {q,order}=qs[i]; answered=false;
+    const good=res.filter(r=>r.ok).length;
+    root.innerHTML=`<div class="card quiz">
+      <div class="qtop"><span>${title}</span><span class="sc"><span class="g">صح ${good}</span><span class="r">خطأ ${res.length-good}</span></span></div>
+      <div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+      <div class="qcard"><div class="qlabel">السؤال ${i+1} من ${qs.length} · ${q.type==='tf'?'صواب أم خطأ؟':'اختر الإجابة الصحيحة'}${fromFolder?' · <span class="tag">من مجلد الأخطاء</span>':''}</div>
+        <div class="qtext">${q.q}</div>${q.eq?`<span class="eq">${q.eq}</span>`:''}
+        ${refHtml(q,true)}</div>
+      <div class="opts">${order.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="k">${k+1}</span><span class="v">${optHtml(q,q.o[oi])}</span></button>`).join('')}</div>
+      <div id="fb"></div>
+      <div class="actions"><button class="btn hidden" id="next">${i+1<qs.length?'السؤال التالي':'عرض النتيجة'}</button><button class="btn ghost" id="stop">إنهاء الاختبار</button></div>
+    </div>`;
+    root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.oi,b));
+    $('#next').onclick=next;
+    const stop=$('#stop'); stop.onclick=()=>{
+      if(!res.length||stop.dataset.armed)return finish();
+      stop.dataset.armed=1; stop.textContent='اضغط مرة ثانية للتأكيد'; stop.classList.add('danger');
+      setTimeout(()=>{delete stop.dataset.armed;stop.textContent='إنهاء الاختبار';stop.classList.remove('danger')},3000);
+    };
+  }
+  function answer(oi,btn){
+    if(answered)return; answered=true;
+    const {q}=qs[i]; const ok=oi===q.a;
+    res.push({q,user:oi,ok});
+    if(!ok){Folder.add(q,oi);toast(`أُضيف السؤال ${q.n} إلى مجلد الأخطاء`,'bad')}
+    else if(fromFolder&&Folder.load()[q.id]){Folder.remove(q.id);toast(`أحسنت! أُزيل السؤال ${q.n} من مجلد الأخطاء`,'ok')}
+    root.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.oi===q.a)b.classList.add('ok')});
+    if(!ok)btn.classList.add('bad');
+    $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><div class="t">${ok?'إجابة صحيحة':'إجابة خاطئة'}</div>
+      ${ok?'':`<div>الإجابة الصحيحة: ${optHtml(q,q.o[q.a])}</div>`}<div class="ex">${q.e}</div>${ok?'':`<div class="hint" style="margin-top:8px">راجعه في ورقة العمل: الصفحة ${q.p}، السؤال رقم ${q.n}</div>`}</div>`;
+    const n=$('#next'); n.classList.remove('hidden'); n.focus();
+  }
+  function next(){ i++; i>=qs.length?finish():render(); }
+  document.onkeydown=ev=>{
+    if(!qs[i]||!root.querySelector('.opt'))return;
+    if(!answered&&/^[1-4]$/.test(ev.key)){const b=root.querySelectorAll('.opt')[+ev.key-1];if(b)b.click()}
+  };
+  function finish(){
+    document.onkeydown=null;
+    const total=res.length,good=res.filter(r=>r.ok).length,pct=total?Math.round(good/total*100):0;
+    const wrong=res.filter(r=>!r.ok);
+    const msg=pct===100?'ممتاز! أداء كامل':pct>=85?'رائع جداً، استمر':pct>=65?'جيد، راجع أخطاءك وستتحسن':'تحتاج مراجعة أكثر، لا تستسلم';
+    const col=pct>=85?'var(--ok)':pct>=65?'var(--pri)':'var(--acc)';
+    root.innerHTML=`<div class="card score">
+      <div class="ring" style="background:conic-gradient(${col} ${pct}%,var(--soft) 0)"><div>${pct}%</div></div>
+      <div><div class="hint">${title}</div><h3>${msg}</h3>
+        <div class="stats"><span class="stat">عدد الأسئلة ${total}</span><span class="stat ok">صح ${good}</span><span class="stat bad">خطأ ${total-good}</span><span class="stat">في مجلد الأخطاء الآن ${Folder.ids().length}</span></div>
+        <div class="actions">${wrong.length?'<button class="btn warn" id="rm">اختبرني في أخطائي فقط</button>':''}<button class="btn" id="rt">نموذج جديد</button><button class="btn ghost" id="of">فتح مجلد الأخطاء</button><button class="btn ghost" id="st">تغيير الإعدادات</button></div>
+      </div></div>
+      <div class="card"><h3 style="margin:0;font-size:22px">مراجعة الأخطاء <span class="tag">${wrong.length}</span></h3>
+      ${wrong.length?`<div class="mlist">${wrong.map((r,k)=>`<div class="mist">
+        <div class="q">${k+1}. ${r.q.q}${r.q.eq?`<span class="eq">${r.q.eq}</span>`:''}</div>
+        <div class="ans"><span class="hint">إجابتك</span><span class="ua">${optHtml(r.q,r.q.o[r.user])}</span>
+        <span class="hint">الصحيحة</span><span class="ca">${optHtml(r.q,r.q.o[r.q.a])}</span></div>
+        <div class="ex">${r.q.e}</div>${refHtml(r.q)}</div>`).join('')}</div>`:'<p class="hint">لا توجد أخطاء، أحسنت!</p>'}</div>`;
+    const rm=$('#rm'); if(rm)rm.onclick=()=>start(wrong.map(r=>r.q),'اختبار الأخطاء فقط',mode);
+    $('#rt').onclick=()=>fromFolder?retryFolder():start(list,title,mode);
+    $('#of').onclick=showFolder;
+    $('#st').onclick=showSetup;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  render(); window.scrollTo({top:0});
+}
+
+function retryFolder(){
+  const ids=Folder.ids(); if(!ids.length){toast('مجلد الأخطاء فاضي','ok');return showFolder()}
+  start(ids.map(id=>BY[id]),'مراجعة مجلد الأخطاء','folder');
+}
+function showFolder(){
+  hideAll();
+  const v=$('#folderView'); v.classList.remove('hidden');
+  const d=Folder.load(); const ids=Folder.ids();
+  const groups=[1,2,3,4].map(p=>[p,ids.map(id=>BY[id]).filter(q=>q.p===p).sort((a,b)=>a.n-b.n)]).filter(g=>g[1].length);
+  v.innerHTML=`<div class="fhead"><div><h2>مجلد الأخطاء</h2><p class="sub">كل سؤال تخطئ فيه ينحفظ هنا تلقائياً ومرتب حسب صفحات ورقة العمل. جاوبه صح في المراجعة ويطلع من المجلد.</p></div>
+    <div class="fbig"><b>${ids.length}</b><span>سؤالاً للمراجعة</span></div></div>
+    ${ids.length?`<div class="actions" style="justify-content:flex-start;margin:0 0 18px"><button class="btn warn" id="fr">أعد محاولة أسئلة المجلد (${ids.length})</button><button class="btn ghost" id="fc">تفريغ المجلد</button></div>
+    ${groups.map(([p,qs])=>`<div class="card"><h3 style="margin:0 0 12px;font-size:20px">الصفحة ${p} من ورقة العمل <span class="tag">${qs.length}</span></h3>
+      <div class="mlist">${qs.map(q=>`<div class="mist"><div class="row2"><span class="tag">السؤال ${q.n}</span><span class="hint">أخطأت فيه ${d[q.id].wrong} ${d[q.id].wrong>2?'مرات':d[q.id].wrong===2?'مرتين':'مرة'}</span></div>
+        <div class="q">${q.q}${q.eq?`<span class="eq">${q.eq}</span>`:''}</div>
+        <div class="ans"><span class="hint">آخر إجابة لك</span><span class="ua">${d[q.id].last!=null?optHtml(q,q.o[d[q.id].last]):'—'}</span></div>
+        <details><summary>إظهار الإجابة الصحيحة</summary><div class="ca" style="margin-top:6px">${optHtml(q,q.o[q.a])}</div><div class="ex">${q.e}</div></details>
+        ${refHtml(q)}
+        <div class="actions" style="justify-content:flex-start;margin-top:10px"><button class="btn ghost one" data-id="${q.id}">جرّبه الآن</button></div></div>`).join('')}</div></div>`).join('')}`
+    :`<div class="card empty"><h3>المجلد فاضي</h3><p class="hint">ما عندك أخطاء محفوظة. أي سؤال تخطئ فيه بأي اختبار بينضاف هنا تلقائياً.</p><div class="actions"><button class="btn" id="fs">ابدأ اختبار</button></div></div>`}`;
+  const fr=$('#fr'); if(fr)fr.onclick=retryFolder;
+  const fs=$('#fs'); if(fs)fs.onclick=showSetup;
+  v.querySelectorAll('.one').forEach(b=>b.onclick=()=>start([BY[b.dataset.id]],'مراجعة مجلد الأخطاء','folder'));
+  const fc=$('#fc'); if(fc)fc.onclick=()=>{
+    if(!fc.dataset.armed){fc.dataset.armed=1;fc.textContent='اضغط مرة ثانية لتفريغ المجلد';fc.classList.add('danger');setTimeout(()=>{delete fc.dataset.armed;fc.textContent='تفريغ المجلد';fc.classList.remove('danger')},3000);return}
+    Folder.clear();toast('تم تفريغ المجلد','ok');showFolder();
+  };
+  window.scrollTo({top:0});
+}
+badge();
+
+// ===== تطبيق يعمل بدون إنترنت =====
+function netState(){const on=navigator.onLine;const n=$('#net');n.classList.toggle('off',!on);n.lastElementChild.textContent=on?'متصل':'بدون إنترنت'}
+addEventListener('online',netState);addEventListener('offline',netState);netState();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('#offState').textContent='جاهز: الاختبار محفوظ في جهازك ويشتغل بدون إنترنت.'}).catch(()=>{});
+}
+let deferred;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#installBtn').classList.remove('hidden')});
+$('#installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#installBtn').classList.add('hidden')};
+
+function showKey(){
+  const L=['أ','ب','ج','د'];
+  hideAll();
+  const v=$('#keyView'); v.classList.remove('hidden');
+  v.innerHTML=`<h2>نموذج الإجابة</h2><p class="sub">الإجابة الصحيحة باللون الأخضر مع شرح مختصر.</p>
+    <div class="actions" style="justify-content:flex-start;margin:0 0 16px"><button class="btn ghost" id="back">رجوع</button></div>
+    <div class="card key"><h3 style="margin-top:0">الجزء الأول: الاختيار من متعدد</h3><ol>${MCQ.map((q,i)=>`<li><b>${i+1}. ${q.q}</b>${q.eq?`<span class="eq">${q.eq}</span>`:''}
+      <div class="opts-l">${q.o.map((o,k)=>`<span class="${k===q.a?'c':''}">${L[k]}) ${optHtml(q,o)}</span>`).join('')}</div><div class="hint">${q.e}</div>${refHtml(q)}</li>`).join('')}</ol></div>
+    <div class="card key"><h3 style="margin-top:0">الجزء الثاني: الصواب والخطأ</h3><ol>${TF.map((q,i)=>`<li><b>${i+1}. ${q.q}</b>${q.eq?`<span class="eq">${q.eq}</span>`:''}
+      <div class="opts-l"><span class="c">${q.a===0?'صح':'خطأ'}</span></div><div class="hint">${q.e}</div>${refHtml(q)}</li>`).join('')}</ol></div>`;
+  $('#back').onclick=showSetup; window.scrollTo({top:0});
+}
+}
+</script>
+</body>
+</html>
